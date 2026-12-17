@@ -148,3 +148,62 @@ Sync اور Fetch ابھی کام نہیں کرتے — بعد میں شامل �
 ----
 پہلے نفع و نقصان اکاؤنٹ بنائیں۔ اگر نہ ہو تو سودا محفوظ کرتے وقت ایپ
 خود اسے بنانے کا کہے گی۔
+
+
+اینڈرائیڈ ایپ، GitHub اور اپڈیٹس
+--------------------------------
+- GitHub ریپو (public): https://github.com/khalilgemini214-boop/ns-traders
+- APK ڈاؤن لوڈ: https://github.com/khalilgemini214-boop/ns-traders/releases/latest
+  (ہر build پر GitHub Actions خود signed APK بناتا ہے اور "latest" release اپڈیٹ کرتا ہے۔)
+- ایپ کا اندرونی حصہ یہی index.html ہے؛ اسے Capacitor (Android) میں چلایا جاتا ہے۔
+  package: com.nstraders.app، نام: NS Traders۔
+- لوکل ڈیٹا اور فائر بیس سنک ویب والے ورژن کی طرح ہی کام کرتے ہیں۔
+
+بلڈ نمبر اور اپڈیٹ
+------------------
+- ⋯ مینو میں "بلڈ نمبر" (ورژن · commit، مثلاً 1.0.1 · 7fa2110) اور "اپڈیٹ چیک کریں" بٹن ہے۔
+- ایپ کھلتے ہی GitHub release سے version.json پڑھ کر اپڈیٹ چیک کرتی ہے:
+  * صرف ویب (HTML/JS/CSS) تبدیلی → نیا web zip خاموشی سے ڈاؤن لوڈ اور اپلائی ہوتا ہے
+    (Capgo OTA؛ ایپ نئے بنڈل کے ساتھ کھلتی ہے، APK دوبارہ انسٹال کرنے کی ضرورت نہیں)۔
+  * Android / پلگن / package تبدیلی → نیچے "نیا اپڈیٹ دستیاب ہے" بینر آتا ہے؛ «اپڈیٹ» دباتے ہی
+    نیا APK ڈاؤن لوڈ، SHA-256 تصدیق اور Android installer کھل جاتا ہے (ڈیٹا محفوظ رہتا ہے)۔
+    پہلی بار Android "اس ذریعے سے انسٹال کی اجازت" مانگے گا — آن کر کے دوبارہ «اپڈیٹ» دبائیں۔
+- براؤزر (کمپیوٹر) میں "اپڈیٹ چیک کریں" صرف اطلاع دیتا ہے؛ وہاں index.html کاپی کر کے اپڈیٹ کریں۔
+
+Android میں PDF اور بیک اپ
+--------------------------
+- بلٹی PDF اور لیجر PDF: Documents میں کاپی محفوظ ہوتی ہے اور شیئر شیٹ (واٹس ایپ وغیرہ) کھلتی ہے۔
+- بیک اپ (JSON) بھی Documents میں محفوظ/شیئر ہوتا ہے۔
+- PDF کی لائبریریاں (Firebase, pdf-lib, fontkit, html2canvas, jsPDF) اب www/vendor میں لوکل ہیں،
+  اس لیے ایپ آف لائن بھی کام کرتی ہے۔
+
+ڈیولپمنٹ
+---------
+- npm install
+- npm run build:www   → index.html سے www/index.html بنتا ہے (__BUILD_ID__ / __WEB_VERSION__ اور vendor URLs)
+- npm run sync        → www کو android میں کاپی/سنک کرتا ہے (npx cap sync android)
+- ورک فلو: .github/workflows/android.yml
+
+ریلیز کیسے ہوتی ہے
+------------------
+- main پر push → GitHub Action "Build Android APK" خود build کر کے rolling "latest" release اپڈیٹ کرتا ہے:
+  ns-traders-app-release.apk، ns-traders-web.zip اور version.json۔
+- اگر push میں android/ یا package.json / package-lock.json / capacitor.config.json بدلا ہو تو
+  nativeChanged = true اور versionCode بڑھتا ہے (ایپ APK اپڈیٹ کا بینر دکھاتی ہے)۔
+- ورنہ versionCode وہی رہتا ہے اور صرف webVersion بڑھتا ہے (خاموش OTA اپڈیٹ)۔
+- version.json میں: versionCode، versionName، webVersion، apkName، webName، apkSha256، webSha256،
+  nativeChanged، notes۔
+- "latest" release کے assets ہمیشہ ایک ہی URL پر رہتے ہیں:
+  https://github.com/khalilgemini214-boop/ns-traders/releases/latest/download/<file>
+
+سائننگ کی (keystore)
+--------------------
+- ریلیز کی: D:\ns-traders-signing\ns-traders-release.jks (alias: nstraders، پاس ورڈ اسی فولڈر کی
+  signing-info.txt میں)۔ یہ فولڈر ریپو سے باہر ہے — اسے سنبھال کر رکھیں۔
+- GitHub Secrets میں محفوظ: ANDROID_KEYSTORE_BASE64، ANDROID_KEYSTORE_PASSWORD، ANDROID_KEY_ALIAS،
+  ANDROID_KEY_PASSWORD۔
+- اسی کی سے APK اپڈیٹ ان پلیس انسٹال ہوتی ہے (ڈیٹا محفوظ)۔ کی بدلی تو پرانی ایپ پر انسٹال نہیں ہو گی۔
+
+ایپ آئیکون اور splash
+---------------------
+- logo.png سے بنے ہیں (mipmap ic_launcher / round / foreground، navy #152B54 پس منظر، splash screens)۔
