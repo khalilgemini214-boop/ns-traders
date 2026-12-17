@@ -1,0 +1,23 @@
+{
+  "name": "ns-traders-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NS Traders — Urdu accounting app (Capacitor Android, OTA web updates + in-app APK updates)",
+  "scripts": {
+    "build:www": "node scripts/build-www.js",
+    "add:android": "npm run build:www && npx cap add android",
+    "sync": "npm run build:www && npx cap sync android",
+    "open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.2.1",
+    "@capacitor/filesystem": "^6.0.4",
+    "@capacitor/share": "^6.0.4",
+    "@capgo/capacitor-updater": "6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}

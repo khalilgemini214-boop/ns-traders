@@ -1,0 +1,25 @@
+node_modules/
+_upload/
+.gradle/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.b64
+ns-traders-release.*
+*.log
+.DS_Store
+
+# generated web bundle (produced by scripts/build-www.js)
+www/index.html
+
+# capacitor / android build output
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/capacitor-cordova-android-plugins/
+android/app/src/main/res/xml/config.xml
