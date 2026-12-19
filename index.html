@@ -518,8 +518,8 @@ img{max-width:100%}
 }
 .bl-head-row{display:flex;align-items:center;gap:14px;padding-bottom:10px}
 .bl-brand{flex:1;min-width:0;text-align:right}
-.bl-name{font-size:40px;font-weight:900;color:#111a3a;line-height:1.3;letter-spacing:.3px}
-.bl-tag{font-size:15px;font-weight:900;color:#b91c1c;margin-top:-2px;letter-spacing:.2px}
+.bl-name{font-size:40px;font-weight:900;color:#111a3a;line-height:1.3}
+.bl-tag{font-size:15px;font-weight:900;color:#b91c1c;margin-top:-2px}
 .bl-stamp{width:92px;height:92px;flex:none}
 .bl-stamp img{width:100%;height:100%;display:block;object-fit:contain;border-radius:20px;box-shadow:0 6px 16px rgba(21,43,84,.22)}
 .bl-ticket{
@@ -527,7 +527,7 @@ img{max-width:100%}
   border-radius:14px;padding:9px 20px 11px;text-align:center;
   box-shadow:0 6px 16px rgba(159,18,57,.28);
 }
-.bl-ticket span{display:block;font-size:12.5px;font-weight:800;color:#ffe4ea;letter-spacing:.4px}
+.bl-ticket span{display:block;font-size:12.5px;font-weight:800;color:#ffe4ea}
 .bl-ticket b{display:block;font-family:var(--num);font-size:38px;font-weight:900;line-height:1.12;direction:ltr;color:#fff}
 .bl-phones{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -542,15 +542,18 @@ img{max-width:100%}
 }
 .bl-bb-oval{background:#ffe600;color:#111;border-radius:99px;padding:2px 16px;font-size:13.5px;font-weight:900;white-space:nowrap}
 .bl-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px 0;min-height:0}
-.bl-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.bl-cell{background:#fff7f9;border:1.5px solid #e3b3c2;border-radius:14px;padding:17px 20px 18px;min-width:0}
+.bl-info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bl-cell{grid-column:span 3;background:#fff7f9;border:1.5px solid #e3b3c2;border-radius:14px;padding:17px 20px 18px;min-width:0}
 .bl-cell span{display:block;font-size:13.5px;font-weight:800;color:#8f1d2c;line-height:1.6;margin-bottom:1px}
 .bl-cell span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c1121f;margin-left:6px;vertical-align:middle}
 .bl-cell b{display:block;font-size:25px;font-weight:900;color:#0b1220;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
-.bl-cell b.ltr{font-family:var(--num);direction:ltr;text-align:right;letter-spacing:.2px}
+.bl-cell b.ltr{font-family:var(--num);direction:ltr;text-align:right}
+.bl-cell.veh{grid-column:span 2;padding:14px 14px 15px}
+.bl-cell.veh span{font-size:12px}
+.bl-cell.veh b{font-size:21px}
 .bl-cell.rent{grid-column:1 / -1;background:linear-gradient(135deg,#ffe45c,#ffc300);border-color:#d99a00;display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
 .bl-cell.rent span{font-size:16px;font-weight:900;color:#3b2f00;margin:0}
-.bl-cell.rent b{font-family:var(--num);font-size:36px;font-weight:900;color:#111;direction:ltr;letter-spacing:.3px}
+.bl-cell.rent b{font-family:var(--num);font-size:36px;font-weight:900;color:#111;direction:ltr}
 .bl-goods{border:1.5px solid #111;border-radius:12px;overflow:hidden}
 .bl-goods table{width:100%;border-collapse:collapse;table-layout:fixed}
 .bl-goods th{font-size:15px;font-weight:900;padding:13px 14px;text-align:right;border-left:1.5px solid #111;line-height:1.4}
@@ -1287,12 +1290,6 @@ html[data-auth="1"] .login-wrap{display:none!important}
 
   <!-- ======================= SAUDA ======================= -->
   <section id="view-sauda" class="view">
-    <div class="pagehead">
-      <div>
-        <h2>سودے</h2>
-      </div>
-    </div>
-
     <div id="saudaBanner"></div>
 
     <div class="toolbar">
@@ -1490,9 +1487,11 @@ html[data-auth="1"] .login-wrap{display:none!important}
         <div class="field"><label>تاریخ</label><input id="btDate" type="date" dir="ltr"></div>
       </div>
 
+      <div class="field"><label>گاڑی نمبر</label><input id="btVehicle" class="ltr" placeholder="TLB 581"></div>
+
       <div class="grid2">
-        <div class="field"><label>گاڑی نمبر</label><input id="btVehicle" class="ltr" placeholder="TLB 581"></div>
-        <div class="field"><label>ایرانی / افغانی گاڑی نمبر</label><input id="btIrani" class="ltr" placeholder="اختیاری"></div>
+        <div class="field"><label>ایرانی گاڑی نمبر</label><input id="btIrani" class="ltr" placeholder="اختیاری"></div>
+        <div class="field"><label>افغانی گاڑی نمبر</label><input id="btAfghani" class="ltr" placeholder="اختیاری"></div>
       </div>
 
       <div class="grid2">
@@ -1937,6 +1936,8 @@ function loadDB() {
   d.biltis.forEach(function (x) {
     x.deleted = !!x.deleted;
     x.driverRent = Math.round(Number(x.driverRent) || 0);
+    if (x.iraniVehicleNo == null) x.iraniVehicleNo = '';
+    if (x.afghaniVehicleNo == null) x.afghaniVehicleNo = '';
     if (!x.createdAt) x.createdAt = nowISO();
     if (!x.updatedAt) x.updatedAt = x.createdAt;
     if (!x.time) x.time = isoTime(x.createdAt);
@@ -2088,6 +2089,8 @@ function normalizeRemote(kind, r) {
     if (!x.time) x.time = isoTime(x.createdAt);
   } else if (kind === 'bilti') {
     x.driverRent = Math.round(Number(x.driverRent) || 0);
+    if (x.iraniVehicleNo == null) x.iraniVehicleNo = '';
+    if (x.afghaniVehicleNo == null) x.afghaniVehicleNo = '';
   } else if (kind === 'entry') {
     x.amount = Math.round(Number(x.amount) || 0);
   } else if (kind === 'account') {
@@ -2513,6 +2516,35 @@ function go(tab) {
   if (tab === 'dashboard') renderDashboard();
   else if (tab === 'accounts') renderAccounts();
   else renderSaudaList();
+}
+/* Android hardware / gesture back button: close the topmost sheet or screen,
+   then go back to the dashboard tab, and only exit from the dashboard. */
+function handleMobileBack() {
+  var openSheets = $$('.sheet-wrap.open');
+  if (openSheets.length) {
+    var id = openSheets[openSheets.length - 1].id;
+    if (id === 'sheet-picker') ui.picker = null;
+    if (id === 'sheet-confirm') confirmCb = null;
+    if (id === 'sheet-charge') { ui.chargeDraft = null; ui.chargeEditingId = null; }
+    closeSheet(id);
+    return;
+  }
+  if ($('#biltiPreview') && $('#biltiPreview').classList.contains('open')) { closeBiltiPreview(); return; }
+  if ($('#biltiForm') && $('#biltiForm').classList.contains('open')) { closeBiltiForm(); return; }
+  if ($('#saudaForm') && $('#saudaForm').classList.contains('open')) { closeSaudaForm(); return; }
+  var lv = $('#ledgerView');
+  if (lv && lv.classList.contains('open')) {
+    if (lv.classList.contains('paymode')) closePayment();
+    else closeLedger();
+    return;
+  }
+  if (ui.tab !== 'dashboard') { go('dashboard'); return; }
+  if (isNativeApp()) {
+    try {
+      if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App && Capacitor.Plugins.App.exitApp) Capacitor.Plugins.App.exitApp();
+      else if (window.Capacitor && Capacitor.nativePromise) Capacitor.nativePromise('App', 'exitApp', {}).catch(function () {});
+    } catch (e) {}
+  }
 }
 
 /* ---------------- banners ---------------- */
@@ -3232,6 +3264,7 @@ function pickSaudaCustomer() {
     title: 'گاہک منتخب کریں',
     items: items,
     selectedId: ui.saudaDraft.customerId,
+    focusSearch: false,
     addLabel: 'نیا گاہک بنائیں',
     addType: 'customer',
     onPick: function (id) {
@@ -3619,6 +3652,7 @@ function challanHTML(b) {
   var owner = b.ownerName || (cust ? cust.name : '') || '__';
   var truck = b.vehicleNo || '__';
   var irani = b.iraniVehicleNo || '—';
+  var afghani = b.afghaniVehicleNo || '—';
   var qty = b.quantity ? fmtQty(b.quantity) : '—';
   var unit = b.unit || '—';
   var goods = b.goods || '—';
@@ -3632,9 +3666,9 @@ function challanHTML(b) {
   return '' +
     '<div class="bl-head">' +
       '<div class="bl-head-row">' +
+        '<div class="bl-stamp"><img src="' + LOGO_URI + '" alt=""></div>' +
         '<div class="bl-brand"><div class="bl-name">' + esc(CHALLAN.name) + '</div>' +
           '<div class="bl-tag">' + esc(CHALLAN.tag) + '</div></div>' +
-        '<div class="bl-stamp"><img src="' + LOGO_URI + '" alt=""></div>' +
         '<div class="bl-ticket"><span>بلٹی نمبر</span><b>' + esc(String(b.number || '')) + '</b></div>' +
       '</div>' +
       '<div class="bl-phones">' + phones + '</div>' +
@@ -3644,8 +3678,9 @@ function challanHTML(b) {
       '<div class="bl-info">' +
         '<div class="bl-cell"><span><i></i>مالک کا نام</span><b>' + esc(owner) + '</b></div>' +
         '<div class="bl-cell"><span><i></i>تاریخ</span><b>' + esc(fmtDate(b.date)) + '</b></div>' +
-        '<div class="bl-cell"><span><i></i>گاڑی نمبر</span><b class="ltr">' + esc(truck) + '</b></div>' +
-        '<div class="bl-cell"><span><i></i>ایرانی / افغانی گاڑی نمبر</span><b class="ltr">' + esc(irani) + '</b></div>' +
+        '<div class="bl-cell veh"><span><i></i>گاڑی نمبر</span><b class="ltr">' + esc(truck) + '</b></div>' +
+        '<div class="bl-cell veh"><span><i></i>ایرانی گاڑی نمبر</span><b class="ltr">' + esc(irani) + '</b></div>' +
+        '<div class="bl-cell veh"><span><i></i>افغانی گاڑی نمبر</span><b class="ltr">' + esc(afghani) + '</b></div>' +
         '<div class="bl-cell"><span><i></i>ڈرائیور کا نام</span><b>' + esc(b.driverName || '—') + '</b></div>' +
         '<div class="bl-cell"><span><i></i>ڈرائیور کا فون</span><b class="ltr">' + esc(b.driverPhone || '—') + '</b></div>' +
         '<div class="bl-cell rent"><span>ڈرائیور کا کرایہ</span><b>' + esc(rent) + '</b></div>' +
@@ -3682,6 +3717,7 @@ function openBiltiForm(saudaId) {
     time: nowTime(),
     vehicleNo: s.vehicleNo || '',
     iraniVehicleNo: '',
+    afghaniVehicleNo: '',
     driverName: '',
     driverPhone: '',
     driverRent: '',
@@ -3704,6 +3740,7 @@ function openBiltiForm(saudaId) {
   $('#btDate').value = d.date || todayISO();
   $('#btVehicle').value = d.vehicleNo || '';
   $('#btIrani').value = d.iraniVehicleNo || '';
+  $('#btAfghani').value = d.afghaniVehicleNo || '';
   $('#btDriver').value = d.driverName || '';
   $('#btDriverPhone').value = d.driverPhone || '';
   $('#btRent').value = d.driverRent == null || d.driverRent === '' ? '' : d.driverRent;
@@ -3731,6 +3768,7 @@ function saveBilti() {
   var number = parseInt(String($('#btNumber').value).replace(/[^\d]/g, ''), 10);
   var vehicleNo = $('#btVehicle').value.trim().toUpperCase();
   var irani = $('#btIrani').value.trim().toUpperCase();
+  var afghani = $('#btAfghani').value.trim().toUpperCase();
   var driverName = $('#btDriver').value.trim();
   var driverPhone = $('#btDriverPhone').value.trim();
   var driverRent = Math.round(parseAmount($('#btRent').value));
@@ -3755,6 +3793,7 @@ function saveBilti() {
   d.number = number;
   d.vehicleNo = vehicleNo;
   d.iraniVehicleNo = irani;
+  d.afghaniVehicleNo = afghani;
   d.driverName = driverName;
   d.driverPhone = driverPhone;
   d.driverRent = driverRent;
@@ -3945,7 +3984,9 @@ function openPicker(opts) {
   }
   renderPickerList();
   openSheet('sheet-picker');
-  setTimeout(function () { try { $('#pickerSearch').focus(); } catch (e) {} }, 220);
+  if (ui.picker.focusSearch !== false) {
+    setTimeout(function () { try { $('#pickerSearch').focus(); } catch (e) {} }, 220);
+  }
 }
 function renderPickerList() {
   var opts = ui.picker;
@@ -4311,14 +4352,20 @@ async function buildLedgerPdf(a, entries) {
   var latin = await doc.embedFont(Lib.StandardFonts.Helvetica);
   var latinBold = await doc.embedFont(Lib.StandardFonts.HelveticaBold);
   var fonts = { arabic: arabic, latin: latin, latinBold: latinBold, arabicKey: null };
+  var logoImg = null;
+  try {
+    if (typeof LOGO_URI === 'string' && LOGO_URI.indexOf('base64,') >= 0) {
+      logoImg = await doc.embedPng(_b64ToBytes(LOGO_URI.split('base64,')[1]));
+    }
+  } catch (e) { console.warn('ledger logo:', e); }
 
-  var PW = 595.28, PH = 841.89, M = 38;
+  var PW = 595.28, PH = 841.89, M = 36;
   var CW = PW - M * 2;
   var Y = function (t) { return PH - t; };
   var col = function (c) { return Lib.rgb(c[0] / 255, c[1] / 255, c[2] / 255); };
   var INDIGO = [15, 118, 110], INDIGO2 = [13, 148, 136];
-  var DARK = [14, 27, 44], MUT = [93, 111, 136], LINE = [226, 233, 242], LIGHT = [246, 249, 252];
-  var WHITE = [255, 255, 255], GREEN = [5, 150, 105], RED = [225, 29, 72], SOFT = [204, 251, 241];
+  var DARK = [14, 27, 44], MUT = [93, 111, 136], LINE = [205, 216, 230], LIGHT = [246, 249, 252], ALT = [248, 250, 252];
+  var WHITE = [255, 255, 255], GREEN = [5, 150, 105], RED = [225, 29, 72], SOFT = [204, 251, 241], NAVY = [16, 36, 63];
 
   var page = null;
   var newPage = function () {
@@ -4327,35 +4374,56 @@ async function buildLedgerPdf(a, entries) {
     fonts.arabicKey = page.getFont()[1];
   };
   var rect = function (x, t, w, h, c) { page.drawRectangle({ x: x, y: Y(t + h), width: w, height: h, color: col(c) }); };
-  var box = function (x, t, w, h, c) { page.drawRectangle({ x: x, y: Y(t + h), width: w, height: h, borderColor: col(c), borderWidth: 1 }); };
+  var fillBox = function (x, t, w, h, fill, border, bw) {
+    var opts = { x: x, y: Y(t + h), width: w, height: h };
+    if (fill) opts.color = col(fill);
+    if (border) { opts.borderColor = col(border); opts.borderWidth = bw || 0.8; }
+    page.drawRectangle(opts);
+  };
   var line = function (x1, t1, x2, t2, c, w) {
-    page.drawLine({ start: { x: x1, y: Y(t1) }, end: { x: x2, y: Y(t2) }, thickness: w, color: col(c) });
+    page.drawLine({ start: { x: x1, y: Y(t1) }, end: { x: x2, y: Y(t2) }, thickness: w || 0.6, color: col(c) });
   };
   var txt = function (s, x, t, size, c, o) {
     o = o || {};
     pdfDrawText(page, fonts, s, { x: x, y: Y(t), size: size, color: col(c), align: o.align, bold: o.bold });
   };
+  var companyUr = db.settings.companyUr || 'این ایس ٹریڈرز';
+  var companyEn = db.settings.companyEn || 'NS Traders';
+  var tagLine = (typeof CHALLAN !== 'undefined' && CHALLAN.tag) ? CHALLAN.tag : '';
+  var today = fmtDate(todayISO());
 
   newPage();
 
-  var headerH = 98;
-  rect(0, 0, PW, headerH, INDIGO);
-  rect(0, headerH - 3, PW, 3, INDIGO2);
-  rect(PW - M - 44, 24, 44, 44, WHITE);
-  txt('NS', PW - M - 22, 55, 16, INDIGO, { align: 'center', bold: true });
-  txt(db.settings.companyUr || 'این ایس ٹریڈرز', PW - M - 54, 43, 17, WHITE, { align: 'right' });
-  txt(db.settings.companyEn || 'NS Traders', PW - M - 54, 60, 8.5, SOFT, { align: 'right' });
-  txt('اکاؤنٹ لیجر', M, 40, 10, WHITE, { align: 'left', bold: true });
-  txt('بنایا گیا: ' + fmtDate(todayISO()) + ' · ' + fmtTime(nowTime()), M, 57, 7, SOFT, { align: 'left' });
+  /* ---------- professional header with logo ---------- */
+  rect(0, 0, PW, 6, INDIGO);
+  var logoSize = 56;
+  var logoX = PW - M - logoSize;
+  var logoTop = 22;
+  if (logoImg) {
+    fillBox(logoX - 4, logoTop - 4, logoSize + 8, logoSize + 8, WHITE, LINE, 0.7);
+    page.drawImage(logoImg, { x: logoX, y: Y(logoTop + logoSize), width: logoSize, height: logoSize });
+  }
+  var brandRight = (logoImg ? logoX : PW - M) - 14;
+  txt(pdfFitText(fonts, companyUr, 19, true, 300), brandRight, 44, 19, NAVY, { align: 'right', bold: true });
+  if (tagLine) txt(pdfFitText(fonts, tagLine, 9, false, 300), brandRight, 60, 9, INDIGO, { align: 'right' });
+  txt(companyEn, brandRight, 74, 8, MUT, { align: 'right' });
 
-  var y = 118;
-  var cardH = 66;
-  box(M, y, CW, cardH, LINE);
+  txt('اکاؤنٹ لیجر', M, 42, 13, INDIGO, { align: 'left', bold: true });
+  txt('تاریخ: ' + today, M, 59, 8, MUT, { align: 'left' });
+  line(M, 92, PW - M, 92, LINE, 1);
+
+  /* ---------- customer card ---------- */
+  var y = 108;
+  var cardH = 68;
+  fillBox(M, y, CW, cardH, LIGHT, LINE, 0.8);
   rect(PW - M - 4, y, 4, cardH, INDIGO);
-  txt(a.name || 'اکاؤنٹ', PW - M - 18, y + 27, 14, DARK, { align: 'right', bold: true });
-  txt(typeLabel(a.type) + (a.phone ? ' · ' + a.phone : ''), PW - M - 18, y + 45, 8.5, MUT, { align: 'right' });
-  txt('تمام اندراجات', M + 16, y + 27, 8.5, MUT, { align: 'left' });
-  txt('تعداد: ' + entries.length, M + 16, y + 44, 8.5, MUT, { align: 'left' });
+  txt('گاہک کا نام', PW - M - 18, y + 18, 7.5, MUT, { align: 'right', bold: true });
+  txt(pdfFitText(fonts, a.name || 'اکاؤنٹ', 15, true, CW - 190), PW - M - 18, y + 40, 15, DARK, { align: 'right', bold: true });
+  var subLine = typeLabel(a.type) + (a.phone ? ' · ' + a.phone : '');
+  txt(pdfFitText(fonts, subLine, 8.5, false, CW - 190), PW - M - 18, y + 56, 8.5, MUT, { align: 'right' });
+  txt('اکاؤنٹ کی قسم', M + 16, y + 18, 7.5, MUT, { align: 'left' });
+  txt(typeLabel(a.type), M + 16, y + 33, 9.5, DARK, { align: 'left', bold: true });
+  txt('کل اندراجات: ' + entries.length, M + 16, y + 54, 8, MUT, { align: 'left' });
 
   var totalCr = 0, totalDr = 0;
   entries.forEach(function (e) {
@@ -4364,29 +4432,31 @@ async function buildLedgerPdf(a, entries) {
   });
   var balance = totalCr - totalDr;
 
-  var sy = y + cardH + 18;
+  /* ---------- summary boxes ---------- */
+  var sy = y + cardH + 16;
   var gap = 10;
   var bw = (CW - gap * 2) / 3;
-  var bh = 58;
+  var bh = 56;
   var boxes = [
     { label: 'کل جمع', val: money(totalCr), color: GREEN, x: PW - M - bw },
     { label: 'کل نام', val: money(totalDr), color: RED, x: PW - M - bw * 2 - gap },
     { label: 'بقایا', val: money(balance), color: balance >= 0 ? GREEN : RED, x: PW - M - bw * 3 - gap * 2 }
   ];
   boxes.forEach(function (bx) {
-    rect(bx.x, sy, bw, bh, LIGHT);
+    fillBox(bx.x, sy, bw, bh, LIGHT, LINE, 0.7);
     rect(bx.x + bw - 3, sy, 3, bh, bx.color);
-    txt(bx.label, bx.x + bw / 2, sy + 20, 8, MUT, { align: 'center', bold: true });
-    txt(bx.val, bx.x + bw / 2, sy + 43, 12, bx.color, { align: 'center', bold: true });
+    txt(bx.label, bx.x + bw / 2, sy + 19, 8, MUT, { align: 'center', bold: true });
+    txt(bx.val, bx.x + bw / 2, sy + 42, 12.5, bx.color, { align: 'center', bold: true });
   });
 
+  /* ---------- table columns ---------- */
   var cols = [
-    { k: 'stamp', t: 'تاریخ / وقت', w: 86, a: 'right' },
-    { k: 'note', t: 'تفصیل', w: 175, a: 'right' },
-    { k: 'num', t: 'گاڑی', w: 52, a: 'center' },
-    { k: 'cr', t: 'جمع', w: 67, a: 'right' },
-    { k: 'db', t: 'نام', w: 67, a: 'right' },
-    { k: 'bal', t: 'بقایا', w: 82, a: 'right' }
+    { k: 'stamp', t: 'تاریخ', w: 80, a: 'right' },
+    { k: 'note', t: 'تفصیل', w: 178, a: 'right' },
+    { k: 'num', t: 'گاڑی', w: 58, a: 'center' },
+    { k: 'cr', t: 'جمع', w: 68, a: 'right' },
+    { k: 'db', t: 'نام', w: 68, a: 'right' },
+    { k: 'bal', t: 'بقایا', w: 84, a: 'right' }
   ];
   var totalW = cols.reduce(function (s, c) { return s + c.w; }, 0);
   var scale = CW / totalW;
@@ -4394,68 +4464,91 @@ async function buildLedgerPdf(a, entries) {
   cols.forEach(function (c) {
     c.right = xr;
     c.width = c.w * scale;
+    c.left = c.right - c.width;
     xr -= c.width;
   });
-
-  var rowH = 27, headH = 24;
-  var drawHead = function () {
-    rect(M, y, CW, headH, DARK);
+  var vLines = cols.map(function (c) { return c.left; });
+  vLines.push(PW - M);
+  var drawVLines = function (top, h, c, w) {
+    vLines.forEach(function (x) { line(x, top, x, top + h, c, w); });
+  };
+  var rowH = 25, headH = 25;
+  var drawHead = function (top) {
+    rect(M, top, CW, headH, NAVY);
+    drawVLines(top, headH, [48, 65, 88], 0.5);
     cols.forEach(function (c) {
       var x = c.a === 'right' ? c.right - 7 : c.a === 'center' ? c.right - c.width / 2 : c.right - c.width + 7;
-      txt(c.t, x, y + 16, 8, WHITE, { align: c.a, bold: true });
+      txt(c.t, x, top + 16.5, 8, WHITE, { align: c.a, bold: true });
     });
-    y += headH;
   };
   var pageBreak = function () {
     newPage();
-    y = M + 4;
-    txt(db.settings.companyUr || 'این ایس ٹریڈرز', PW - M, y, 9, INDIGO, { align: 'right', bold: true });
-    txt('اکاؤنٹ لیجر — جاری', PW - M, y + 12, 7.5, MUT, { align: 'right' });
-    y += 20;
-    drawHead();
+    rect(0, 0, PW, 4, INDIGO);
+    var smallLogo = 28;
+    if (logoImg) {
+      page.drawImage(logoImg, { x: PW - M - smallLogo, y: Y(18 + smallLogo), width: smallLogo, height: smallLogo });
+    }
+    var br = (logoImg ? PW - M - smallLogo : PW - M) - 8;
+    txt(pdfFitText(fonts, companyUr, 11, true, 250), br, 32, 11, NAVY, { align: 'right', bold: true });
+    txt(companyEn, br, 45, 7.2, MUT, { align: 'right' });
+    txt('اکاؤنٹ لیجر — جاری', M, 31, 9, INDIGO, { align: 'left', bold: true });
+    txt(pdfFitText(fonts, 'گاہک: ' + (a.name || 'اکاؤنٹ'), 8, false, CW - 150), M, 45, 8, MUT, { align: 'left' });
+    line(M, 58, PW - M, 58, LINE, 0.8);
+    drawHead(68);
+    y = 68 + headH;
   };
 
-  y = sy + bh + 24;
-  drawHead();
+  y = sy + bh + 20;
+  drawHead(y);
+  y += headH;
 
   var run = 0;
   var sorted = entries.slice().sort(entryCmp);
   sorted.forEach(function (e, idx) {
-    if (y + rowH > PH - 58) pageBreak();
+    if (y + rowH > PH - 62) pageBreak();
     run += e.type === 'credit' ? (Number(e.amount) || 0) : -(Number(e.amount) || 0);
-    if (idx % 2 === 1) rect(M, y, CW, rowH, LIGHT);
+    if (idx % 2 === 1) rect(M, y, CW, rowH, ALT);
     var b = e.saudaId ? getSauda(e.saudaId) : null;
-    txt(fmtDate(e.date), cols[0].right - 7, y + 12, 7.5, DARK, { align: 'right' });
-    txt(e.time ? fmtTime(e.time) : '', cols[0].right - 7, y + 21, 7, MUT, { align: 'right' });
-    txt(pdfFitText(fonts, pdfNote(e), 8, false, cols[1].width - 14), cols[1].right - 7, y + 17, 8, DARK, { align: 'right' });
-    txt(b && b.vehicleNo ? b.vehicleNo : '—', cols[2].right - cols[2].width / 2, y + 17, 7.5, INDIGO, { align: 'center' });
-    txt(e.type === 'credit' ? moneyAbs(e.amount) : '', cols[3].right - 7, y + 17, 7.8, GREEN, { align: 'right', bold: true });
-    txt(e.type === 'debit' ? moneyAbs(e.amount) : '', cols[4].right - 7, y + 17, 7.8, RED, { align: 'right', bold: true });
-    txt(money(run), cols[5].right - 7, y + 17, 7.8, run > 0 ? GREEN : run < 0 ? RED : DARK, { align: 'right', bold: true });
+    txt(fmtDate(e.date), cols[0].right - 7, y + 16, 7.5, DARK, { align: 'right' });
+    txt(pdfFitText(fonts, pdfNote(e), 8, false, cols[1].width - 14), cols[1].right - 7, y + 16, 8, DARK, { align: 'right' });
+    txt(b && b.vehicleNo ? b.vehicleNo : '—', cols[2].right - cols[2].width / 2, y + 16, 7.5, INDIGO, { align: 'center' });
+    txt(e.type === 'credit' ? moneyAbs(e.amount) : '', cols[3].right - 7, y + 16, 7.8, GREEN, { align: 'right', bold: true });
+    txt(e.type === 'debit' ? moneyAbs(e.amount) : '', cols[4].right - 7, y + 16, 7.8, RED, { align: 'right', bold: true });
+    txt(money(run), cols[5].right - 7, y + 16, 7.8, run > 0 ? GREEN : run < 0 ? RED : DARK, { align: 'right', bold: true });
     line(M, y + rowH, PW - M, y + rowH, LINE, 0.5);
+    drawVLines(y, rowH, LINE, 0.5);
     y += rowH;
   });
 
-  if (y + 54 > PH - 58) pageBreak();
-  line(M, y + 4, PW - M, y + 4, INDIGO, 1.2);
-  y += 22;
-  txt('کل', cols[1].right - 7, y, 9, DARK, { align: 'right', bold: true });
-  txt(moneyAbs(totalCr), cols[3].right - 7, y, 9, GREEN, { align: 'right', bold: true });
-  txt(moneyAbs(totalDr), cols[4].right - 7, y, 9, RED, { align: 'right', bold: true });
-  txt(money(balance), cols[5].right - 7, y, 9, balance >= 0 ? GREEN : RED, { align: 'right', bold: true });
+  /* ---------- totals row ---------- */
+  if (y + 38 > PH - 62) pageBreak();
+  var totH = 32;
+  rect(M, y, CW, totH, SOFT);
+  drawVLines(y, totH, LINE, 0.5);
+  line(M, y, PW - M, y, INDIGO, 1.2);
+  line(M, y + totH, PW - M, y + totH, LINE, 0.8);
+  line(M, y, M, y + totH, LINE, 0.5);
+  line(PW - M, y, PW - M, y + totH, LINE, 0.5);
+  txt('کل', cols[1].right - 7, y + 20, 9.5, DARK, { align: 'right', bold: true });
+  txt(moneyAbs(totalCr), cols[3].right - 7, y + 20, 9, GREEN, { align: 'right', bold: true });
+  txt(moneyAbs(totalDr), cols[4].right - 7, y + 20, 9, RED, { align: 'right', bold: true });
+  txt(money(balance), cols[5].right - 7, y + 20, 9, balance >= 0 ? GREEN : RED, { align: 'right', bold: true });
 
+  /* ---------- footers (no time) ---------- */
   var pages = doc.getPages();
   pages.forEach(function (pg, i) {
     page = pg;
     page.setFont(arabic);
     fonts.arabicKey = page.getFont()[1];
-    line(M, PH - 34, PW - M, PH - 34, LINE, 0.8);
-    txt((db.settings.companyUr || 'این ایس ٹریڈرز') + ' · ' + (db.settings.companyEn || 'NS Traders'), M, PH - 22, 7.5, MUT, { align: 'left' });
-    txt('صفحہ ' + (i + 1) + ' از ' + pages.length, PW - M, PH - 22, 7.5, MUT, { align: 'right' });
+    line(M, PH - 38, PW - M, PH - 38, LINE, 0.7);
+    txt(companyUr + ' · ' + companyEn, M, PH - 24, 7.5, MUT, { align: 'left' });
+    txt('اکاؤنٹ لیجر · ' + today, PW / 2, PH - 24, 7.2, MUT, { align: 'center' });
+    txt('صفحہ ' + (i + 1) + ' از ' + pages.length, PW - M, PH - 24, 7.5, MUT, { align: 'right' });
   });
 
   return await doc.save();
 }
+
 var _pdfLibsPromise = null;
 function loadScriptOnce(src) {
   return new Promise(function (resolve, reject) {
@@ -4533,30 +4626,57 @@ function openPrintLedger(a, entries) {
   var rows = sorted.map(function (e) {
     run += e.type === 'credit' ? (Number(e.amount) || 0) : -(Number(e.amount) || 0);
     var b = e.saudaId ? getSauda(e.saudaId) : null;
-    return '<tr><td>' + esc(fmtDate(e.date)) + (e.time ? '<br><small>' + esc(fmtTime(e.time)) + '</small>' : '') + '</td>' +
-      '<td>' + esc(pdfNote(e)) + '</td>' +
-      '<td>' + (b && b.vehicleNo ? esc(b.vehicleNo) : '—') + '</td>' +
-      '<td class="cr">' + (e.type === 'credit' ? esc(moneyAbs(e.amount)) : '—') + '</td>' +
-      '<td class="db">' + (e.type === 'debit' ? esc(moneyAbs(e.amount)) : '—') + '</td>' +
+    return '<tr><td class="date">' + esc(fmtDate(e.date)) + '</td>' +
+      '<td class="note">' + esc(pdfNote(e)) + '</td>' +
+      '<td class="veh">' + (b && b.vehicleNo ? esc(b.vehicleNo) : '—') + '</td>' +
+      '<td class="cr">' + (e.type === 'credit' ? esc(moneyAbs(e.amount)) : '') + '</td>' +
+      '<td class="db">' + (e.type === 'debit' ? esc(moneyAbs(e.amount)) : '') + '</td>' +
       '<td class="bal">' + esc(money(run)) + '</td></tr>';
   }).join('');
   var totalCr = entries.filter(function (e) { return e.type === 'credit'; }).reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
   var totalDr = entries.filter(function (e) { return e.type === 'debit'; }).reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+  var balance = totalCr - totalDr;
+  var companyUr = db.settings.companyUr || 'این ایس ٹریڈرز';
+  var companyEn = db.settings.companyEn || 'NS Traders';
   var html = '<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>NS Traders — لیجر</title>' +
-    '<style>@page{size:A4;margin:14mm}body{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;color:#0e1b2c;font-size:12px;line-height:1.8}' +
-    'header{background:#0f766e;color:#fff;padding:14px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}' +
-    'header h1{font-size:20px;margin:0}header p{margin:0;font-size:10px;opacity:.8}' +
-    '.meta{display:flex;justify-content:space-between;border:1px solid #e2e9f2;border-radius:10px;padding:10px 14px;margin:10px 0}' +
-    '.sums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}.sum{border:1px solid #e2e9f2;border-radius:8px;padding:8px 10px}.sum span{font-size:9px;color:#5d6f88}.sum b{display:block;font-family:Arial;font-size:14px;margin-top:2px}' +
-    '.ok{color:#059669}.bad{color:#e11d48}table{width:100%;border-collapse:collapse;font-size:10px}th{background:#0e1b2c;color:#fff;padding:7px 6px;font-weight:700}td{border-bottom:1px solid #e8eef6;padding:7px 6px;vertical-align:top}' +
-    'td.cr{color:#059669;font-family:Arial;direction:ltr;text-align:right}td.db{color:#e11d48;font-family:Arial;direction:ltr;text-align:right}td.bal{font-family:Arial;direction:ltr;text-align:right;font-weight:700}' +
-    'tr:nth-child(even) td{background:#f8fafc}small{color:#93a2b7}.btn{display:block;margin:16px auto;padding:10px 26px;background:#0f766e;color:#fff;border:0;border-radius:8px;font-size:14px}' +
-    '@media print{.btn{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}' +
-    '</style></head><body><header><div><h1>این ایس ٹریڈرز</h1><p>NS Traders · کلیئرنگ</p></div><div style="text-align:left;font-size:10px">اکاؤنٹ لیجر<br>' +
-    esc(fmtDate(todayISO())) + '</div></header>' +
-    '<div class="meta"><div><b>' + esc(a.name || 'اکاؤنٹ') + '</b><br><small>' + esc(typeLabel(a.type)) + (a.phone ? ' · ' + esc(a.phone) : '') + '</small></div><div><small>اندراجات: ' + entries.length + '</small></div></div>' +
-    '<div class="sums"><div class="sum"><span>کل جمع</span><b class="ok">' + esc(money(totalCr)) + '</b></div><div class="sum"><span>کل نام</span><b class="bad">' + esc(money(totalDr)) + '</b></div><div class="sum"><span>بقایا</span><b>' + esc(money(totalCr - totalDr)) + '</b></div></div>' +
-    '<table><thead><tr><th>تاریخ / وقت</th><th>تفصیل</th><th>گاڑی</th><th>جمع</th><th>نام</th><th>بقایا</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<style>@page{size:A4;margin:14mm}*{box-sizing:border-box}' +
+    'body{font-family:"NSNaskh","Noto Naskh Arabic","Jameel Noori Nastaleeq",serif;color:#0e1b2c;font-size:12px;line-height:1.75;margin:0}' +
+    '.top{height:6px;background:#0f766e;border-radius:4px;margin-bottom:14px}' +
+    'header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #cdd8e6}' +
+    '.logo{width:60px;height:60px;border-radius:14px;border:1px solid #e2e9f2;padding:2px;background:#fff;object-fit:contain;flex:none}' +
+    '.brand{flex:1;min-width:0}.brand h1{font-size:22px;margin:0;color:#10243f;line-height:1.4}' +
+    '.brand .tag{font-size:10px;color:#0f766e;font-weight:700}' +
+    '.brand .en{font-size:9px;color:#5d6f88;font-family:Arial,sans-serif;direction:ltr}' +
+    '.hmeta{text-align:left;font-size:10px;color:#5d6f88;flex:none}.hmeta b{display:block;color:#0f766e;font-size:13px}' +
+    '.customer{display:flex;justify-content:space-between;align-items:center;border:1px solid #cdd8e6;border-right:4px solid #0f766e;border-radius:10px;padding:9px 14px;margin:12px 0;background:#f6f9fc}' +
+    '.customer .label{font-size:9px;color:#5d6f88}.customer .name{font-size:18px;font-weight:700;color:#10243f;line-height:1.5}' +
+    '.customer .sub{font-size:10px;color:#5d6f88}.customer .side{text-align:left;font-size:10px;color:#5d6f88}.customer .side b{display:block;font-size:12px;color:#10243f}' +
+    '.sums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px}' +
+    '.sum{border:1px solid #cdd8e6;border-radius:9px;padding:8px 12px;background:#f6f9fc;position:relative;overflow:hidden}' +
+    '.sum:after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:currentColor}' +
+    '.sum span{font-size:9px;color:#5d6f88;display:block}.sum b{display:block;font-family:Arial,sans-serif;font-size:14px;margin-top:2px;direction:ltr;text-align:right}' +
+    '.ok{color:#059669}.bad{color:#e11d48}.dark{color:#0e1b2c}' +
+    'table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}' +
+    'th{background:#10243f;color:#fff;padding:8px 6px;font-weight:700;border:1px solid #2c4058}' +
+    'td{border:1px solid #cdd8e6;padding:7px 6px;vertical-align:middle;word-wrap:break-word}' +
+    'tr:nth-child(even) td{background:#f8fafc}' +
+    'td.date{white-space:nowrap}td.veh{text-align:center;color:#0f766e;font-family:Arial,sans-serif;font-weight:700}' +
+    'td.cr{color:#059669;font-family:Arial,sans-serif;font-weight:700;text-align:right;direction:ltr}' +
+    'td.db{color:#e11d48;font-family:Arial,sans-serif;font-weight:700;text-align:right;direction:ltr}' +
+    'td.bal{font-family:Arial,sans-serif;font-weight:700;text-align:right;direction:ltr}' +
+    'tfoot td{background:#e6faf6;border-top:2px solid #0f766e;font-weight:700;font-size:11px}' +
+    '.btn{display:block;margin:16px auto;padding:10px 26px;background:#0f766e;color:#fff;border:0;border-radius:8px;font-size:14px;font-family:inherit}' +
+    '@media print{.btn{display:none}header,.customer,.sum,th,tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}' +
+    '</style></head><body><div class="top"></div>' +
+    '<header><img class="logo" src="' + LOGO_URI + '" alt="">' +
+    '<div class="brand"><h1>' + esc(companyUr) + '</h1><div class="tag">' + esc((typeof CHALLAN !== 'undefined' && CHALLAN.tag) || '') + '</div><div class="en">' + esc(companyEn) + '</div></div>' +
+    '<div class="hmeta"><b>اکاؤنٹ لیجر</b>' + esc(fmtDate(todayISO())) + '</div></header>' +
+    '<div class="customer"><div><div class="label">گاہک کا نام</div><div class="name">' + esc(a.name || 'اکاؤنٹ') + '</div><div class="sub">' + esc(typeLabel(a.type)) + (a.phone ? ' · ' + esc(a.phone) : '') + '</div></div>' +
+    '<div class="side"><span>اکاؤنٹ کی قسم</span><b>' + esc(typeLabel(a.type)) + '</b><span>کل اندراجات: ' + entries.length + '</span></div></div>' +
+    '<div class="sums"><div class="sum ok"><span>کل جمع</span><b>' + esc(money(totalCr)) + '</b></div><div class="sum bad"><span>کل نام</span><b>' + esc(money(totalDr)) + '</b></div><div class="sum dark"><span>بقایا</span><b>' + esc(money(balance)) + '</b></div></div>' +
+    '<table><colgroup><col style="width:17%"><col style="width:33%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"></colgroup>' +
+    '<thead><tr><th>تاریخ</th><th>تفصیل</th><th>گاڑی</th><th>جمع</th><th>نام</th><th>بقایا</th></tr></thead><tbody>' + rows + '</tbody>' +
+    '<tfoot><tr><td></td><td>کل</td><td></td><td class="cr">' + esc(moneyAbs(totalCr)) + '</td><td class="db">' + esc(moneyAbs(totalDr)) + '</td><td class="bal">' + esc(money(balance)) + '</td></tr></tfoot></table>' +
     '<button class="btn" onclick="window.print()">پرنٹ / PDF محفوظ کریں</button></body></html>';
   w.document.open();
   w.document.write(html);
@@ -4607,6 +4727,10 @@ function init() {
       if (open.length) closeSheet(open[open.length - 1].id);
     }
   });
+  document.addEventListener('backbutton', function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    handleMobileBack();
+  }, false);
 
   $('#sfCustom').addEventListener('input', updateSaudaTotals);
   $('#sfBorder').addEventListener('input', function () {
