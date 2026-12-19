@@ -1681,7 +1681,7 @@ html[data-auth="1"] .login-wrap{display:none!important}
       <div class="logo"><img class="logo-img" alt="NS"></div>
       <div><b>این ایس ٹریڈرز</b><span id="menuStats">—</span></div>
     </div>
-    <p class="credit-line"><a id="menuCreditLink" href="https://sarafi.paiwandsoftwares.com/" target="_blank" rel="noopener">Software by Paiwand Softwares</a></p>
+    <p class="credit-line"><a id="menuCreditLink" href="https://wa.me/923318625942" target="_blank" rel="noopener">Software by Paiwand Softwares</a></p>
     <p class="hint-line">تمام ڈیٹا اسی براؤزر کے لوکل اسٹوریج میں محفوظ ہے۔ وقتاً فوقتاً بیک اپ ضرور لیں۔</p>
   </div>
 </div>
@@ -3700,7 +3700,7 @@ var CHALLAN = {
   phones: ['0323-8845041', '0303-3849453', '0325-3705702'],
   disclaimer: 'یہ بلٹی ڈرائیور کو گاڑی میں لوڈ کیے گئے مال کی رسید ہے۔ ترسیل کے وقت مال کی گنتی اور حالت کی جانچ ڈرائیور کی ذمہ داری ہے۔'
 };
-var SOFTWARE_CREDIT = { text: 'Software by Paiwand Softwares', url: 'https://sarafi.paiwandsoftwares.com/' };
+var SOFTWARE_CREDIT = { text: 'Software by Paiwand Softwares', url: 'https://wa.me/923318625942' };
 
 var _biltiPdfLibs = null;
 function loadBiltiPdfLibs() {
@@ -4696,7 +4696,7 @@ async function downloadLedgerPdf() {
   try {
     var bytes = await buildLedgerPdf(a, entries);
     var safe = String(a.name || 'Customer').replace(/[\\/:*?"<>|]+/g, '-').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 60) || 'Customer';
-    await shareOrDownload(bytes, safe + '-Ledger-' + todayISO() + '.pdf');
+    await shareOrDownload(bytes, safe + ' کهاته.pdf');
   } catch (e) {
     console.warn('PDF failed', e);
     toast('PDF بنانے میں مسئلہ — پرنٹ کھول رہے ہیں', 'err');
