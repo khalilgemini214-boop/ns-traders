@@ -536,24 +536,24 @@ img{max-width:100%}
 }
 .bl-phones span{display:inline-flex;align-items:center;gap:6px;direction:ltr;white-space:nowrap;color:#111;font-family:var(--num);font-weight:800;font-size:14.5px}
 .bl-phones svg{width:14px;height:14px;color:#c1121f;flex:none}
-.bl-blackbar{
-  flex:none;display:flex;align-items:center;justify-content:space-between;
-  background:#101010;color:#fff;padding:6px 24px;font-weight:900;font-size:15.5px;
-}
-.bl-bb-oval{background:#ffe600;color:#111;border-radius:99px;padding:2px 16px;font-size:13.5px;font-weight:900;white-space:nowrap}
-.bl-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px 0;min-height:0}
-.bl-info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.bl-cell{grid-column:span 3;background:#fff7f9;border:1.5px solid #e3b3c2;border-radius:14px;padding:17px 20px 18px;min-width:0}
+.bl-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:18px 24px 0;min-height:0}
+.bl-info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.bl-cell{grid-column:span 3;background:#fff7f9;border:1.5px solid #e3b3c2;border-radius:14px;padding:15px 20px 16px;min-width:0}
 .bl-cell span{display:block;font-size:13.5px;font-weight:800;color:#8f1d2c;line-height:1.6;margin-bottom:1px}
 .bl-cell span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c1121f;margin-left:6px;vertical-align:middle}
 .bl-cell b{display:block;font-size:25px;font-weight:900;color:#0b1220;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
 .bl-cell b.ltr{font-family:var(--num);direction:ltr;text-align:right}
-.bl-cell.veh{grid-column:span 2;padding:14px 14px 15px}
+.bl-cell.veh{grid-column:span 2;padding:13px 14px 14px}
 .bl-cell.veh span{font-size:12px}
 .bl-cell.veh b{font-size:21px}
-.bl-cell.rent{grid-column:1 / -1;background:linear-gradient(135deg,#ffe45c,#ffc300);border-color:#d99a00;display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
-.bl-cell.rent span{font-size:16px;font-weight:900;color:#3b2f00;margin:0}
-.bl-cell.rent b{font-family:var(--num);font-size:36px;font-weight:900;color:#111;direction:ltr}
+.bl-cell.rent,.bl-cell.custom{grid-column:span 3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:11px 18px 12px;min-width:0}
+.bl-cell.rent{background:linear-gradient(135deg,#ffe45c,#ffc300);border-color:#d99a00}
+.bl-cell.custom{background:linear-gradient(135deg,#e6fffb,#ccfbf1);border-color:#5eead4}
+.bl-cell.rent span,.bl-cell.custom span{font-size:15px;font-weight:900;margin:0;line-height:1.5}
+.bl-cell.rent span{color:#3b2f00}
+.bl-cell.custom span{color:#115e59}
+.bl-cell.rent b,.bl-cell.custom b{font-family:var(--num);font-size:40px;font-weight:900;color:#111;direction:ltr;line-height:1.12}
+.bl-cell.custom b{font-size:36px;color:#0f3d3a}
 .bl-goods{border:1.5px solid #111;border-radius:12px;overflow:hidden}
 .bl-goods table{width:100%;border-collapse:collapse;table-layout:fixed}
 .bl-goods th{font-size:15px;font-weight:900;padding:13px 14px;text-align:right;border-left:1.5px solid #111;line-height:1.4}
@@ -575,6 +575,9 @@ img{max-width:100%}
 .bl-foot{background:#c1121f;color:#fff;margin:0 -24px;padding:14px 24px;display:flex;align-items:center;gap:12px}
 .bl-oval{background:#fff;color:#c1121f;border-radius:99px;padding:3px 16px;font-weight:900;white-space:nowrap;font-size:13.5px;flex:none}
 .bl-foot p{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.7;margin:0;color:#fff}
+.bl-credit{flex:none;background:#f1f5f9;margin:0 -24px;padding:6px 24px;text-align:center;font-family:var(--num);font-size:11.5px;font-weight:700;color:#475569;border-top:1px solid #dbe3ee;direction:ltr}
+.bl-credit a{color:#0f766e;text-decoration:underline;text-underline-offset:2px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+#btRent,#btCustom{font-size:21px;font-weight:800}
 /* ---------------- ledger rows ---------------- */
 .tx{
   display:flex;align-items:flex-start;gap:11px;
@@ -1109,6 +1112,8 @@ html[data-auth="1"] .login-wrap{display:none!important}
 .about .logo{width:38px;height:38px;border-radius:11px}
 .about b{display:block;font-size:12.5px;font-weight:700}
 .about span{display:block;font-size:9.5px;color:var(--mut2)}
+.credit-line{text-align:center;font-size:11px;margin-top:10px;color:var(--mut2);font-family:var(--num)}
+.credit-line a{color:var(--acc);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
 @media(min-width:760px){
   .app{padding:18px 24px 92px}
@@ -1435,7 +1440,7 @@ html[data-auth="1"] .login-wrap{display:none!important}
 
       <div class="grid2">
         <div class="field"><label>گاڑی نمبر</label><input id="sfVehicle" class="ltr" placeholder="TLB 581"></div>
-        <div class="field"><label>بارڈر</label><input id="sfBorder" list="borderList" placeholder="ګوادر"><datalist id="borderList"></datalist></div>
+        <div class="field"><label>بارڈر</label><input id="sfBorder" list="borderList" placeholder="گوادر"><datalist id="borderList"></datalist></div>
       </div>
       <div class="chips" id="borderChips"></div>
 
@@ -1503,6 +1508,12 @@ html[data-auth="1"] .login-wrap{display:none!important}
         <label>ڈرائیور کا کرایہ (Rs) *</label>
         <input id="btRent" class="amount" inputmode="numeric" dir="ltr">
         <span class="hint">صرف بلٹی پر لکھا جائے گا — کسی کھاتے میں نہیں جائے گا</span>
+      </div>
+
+      <div class="field">
+        <label>کسٹم (گاہک سے وصولی)</label>
+        <input id="btCustom" class="amount" inputmode="numeric" dir="ltr">
+        <span class="hint">گاہک سے وصول کی جانے والی رقم</span>
       </div>
 
       <div class="field">
@@ -1670,6 +1681,7 @@ html[data-auth="1"] .login-wrap{display:none!important}
       <div class="logo"><img class="logo-img" alt="NS"></div>
       <div><b>این ایس ٹریڈرز</b><span id="menuStats">—</span></div>
     </div>
+    <p class="credit-line"><a id="menuCreditLink" href="https://sarafi.paiwandsoftwares.com/" target="_blank" rel="noopener">Software by Paiwand Softwares</a></p>
     <p class="hint-line">تمام ڈیٹا اسی براؤزر کے لوکل اسٹوریج میں محفوظ ہے۔ وقتاً فوقتاً بیک اپ ضرور لیں۔</p>
   </div>
 </div>
@@ -1741,7 +1753,7 @@ var _loggingIn = false;
 
 var UR_MONTHS = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
 var UR_DAYS = ['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
-var BORDER_BASE = ['ګوادر','چمن','تورخم','سپین بولدک'];
+var BORDER_BASE = ['گوادر','چمن','تورخم','سپین بولدک'];
 
 /* ---------------- tiny helpers ---------------- */
 function $(s, r) { return (r || document).querySelector(s); }
@@ -1917,6 +1929,7 @@ function loadDB() {
   });
   d.saudas.forEach(function (b) {
     b.deleted = !!b.deleted;
+    if (b.border === 'ګوادر') b.border = 'گوادر';
     b.charges = Array.isArray(b.charges) ? b.charges : [];
     b.charges.forEach(function (c) {
       c.deleted = !!c.deleted;
@@ -1955,13 +1968,15 @@ function saveDB() {
     toast('ڈیٹا محفوظ نہیں ہو سکا: ' + (e && e.message ? e.message : e), 'err', 6000);
   }
   updateSyncUI();
+  scheduleAutoSync();
 }
 
 /* ---------------- Firebase sync ----------------
-   Local-first: every change stays in localStorage and is marked
-   "pending" until the user presses سِنک. A record is pending when its
-   updatedAt differs from syncedUpdatedAt (the value that was last
-   written successfully).
+   Local-first and automatic: every change is saved locally first, then
+   pushed to Firestore automatically (debounced), and remote changes are
+   pulled automatically on open, online, resume and periodically.
+   A record is pending when its updatedAt differs from syncedUpdatedAt
+   (the value that was last written successfully).
    Firestore stores one document per record:
      <collection>/<kind>_<id> = { kind, id, createdAt, updatedAt, deleted, data, syncAt }
    syncAt is a Firestore server timestamp and is used for lastFetch,
@@ -1983,6 +1998,11 @@ var _fbPromise = null;
 var _authReady = null;
 var _syncing = false;
 var _fetching = false;
+var _autoSyncTimer = null;
+var _autoSyncCycleTimer = null;
+var _autoSyncBusy = false;
+var AUTO_SYNC_DEBOUNCE_MS = 1200;
+var AUTO_SYNC_INTERVAL_MS = 60000;
 
 function waitForAuth(fb) {
   if (_authReady) return _authReady;
@@ -2052,7 +2072,7 @@ function updateSyncUI() {
     el.className = 'synccount' + (n ? '' : ' zero');
   }
   var b = $('#syncBtn');
-  if (b) b.title = n ? (n + ' ریکارڈ بھیجے جانے ہیں') : 'سب کچھ بھیج دیا گیا ہے';
+  if (b) b.title = n ? (n + ' ریکارڈ بھیجے جائیں گے — خودکار سنک آن ہے') : 'سب کچھ بھیج دیا گیا ہے — خودکار سنک آن ہے';
   var f = $('#fetchBtn');
   if (f) {
     f.title = db.sync && db.sync.lastFetch
@@ -2080,6 +2100,7 @@ function normalizeRemote(kind, r) {
   if (!x.createdAt) x.createdAt = x.updatedAt || nowISO();
   if (!x.updatedAt) x.updatedAt = x.createdAt;
   if (kind === 'sauda') {
+    if (x.border === 'ګوادر') x.border = 'گوادر';
     x.charges = Array.isArray(x.charges) ? x.charges : [];
     x.charges.forEach(function (c) {
       c.deleted = !!c.deleted;
@@ -2112,25 +2133,27 @@ function withTimeout(promise, ms) {
     setTimeout(function () { reject(new Error('timeout')); }, ms || 20000);
   })]);
 }
-async function syncNow() {
-  if (_syncing) return;
-  if (!db) return;
-  if (!getLocalAuth()) { showLogin(); return; }
+async function syncNow(opts) {
+  var silent = !!(opts && opts.auto);
+  if (_syncing) return false;
+  if (!db) return false;
+  if (!getLocalAuth()) { if (!silent) showLogin(); return false; }
   var btn = $('#syncBtn');
   var items = dirtyRecords().map(function (it) {
     return { kind: it.kind, rec: it.rec, stamp: it.rec.updatedAt };
   });
-  if (!items.length) { toast('سب کچھ پہلے سے بھیجا ہوا ہے', 'ok'); updateSyncUI(); return; }
+  if (!items.length) { if (!silent) toast('سب کچھ پہلے سے بھیجا ہوا ہے', 'ok'); updateSyncUI(); return true; }
   _syncing = true;
   if (btn) btn.disabled = true;
-  toast('فائر بیس پر بھیجا جا رہا ہے...', '', 1800);
+  if (!silent) toast('فائر بیس پر بھیجا جا رہا ہے...', '', 1800);
   try {
     var fb = await ensureFirebase();
     if (!fb.auth().currentUser) {
+      if (silent) return false;
       clearLocalAuth();
       showLogin();
       toast('پہلے لاگ ان کریں', 'err');
-      return;
+      return false;
     }
     var fs = fb.firestore();
     var done = 0;
@@ -2147,10 +2170,12 @@ async function syncNow() {
     db.sync.lastSync = Date.now();
     saveDB();
     updateSyncUI();
-    toast(done + ' ریکارڈ فائر بیس پر بھیج دیے گئے', 'ok', 3800);
+    if (!silent) toast(done + ' ریکارڈ فائر بیس پر بھیج دیے گئے', 'ok', 3800);
+    return true;
   } catch (e) {
     console.warn('sync failed', e);
-    toast('بھیج نہیں سکے — ' + fbErr(e), 'err', 6500);
+    if (!silent) toast('بھیج نہیں سکے — ' + fbErr(e), 'err', 6500);
+    return false;
   } finally {
     _syncing = false;
     if (btn) btn.disabled = false;
@@ -2179,23 +2204,25 @@ function applyRemoteDoc(d) {
   arr.push(clean);
   return 1;
 }
-async function fetchNow() {
-  if (_fetching) return;
-  if (!db) return;
-  if (!getLocalAuth()) { showLogin(); return; }
+async function fetchNow(opts) {
+  var silent = !!(opts && opts.auto);
+  if (_fetching) return false;
+  if (!db) return false;
+  if (!getLocalAuth()) { if (!silent) showLogin(); return false; }
   var btn = $('#fetchBtn');
   var beforeLast = Number(db.sync.lastFetch) || 0;
   var added = 0, changed = 0, maxAt = beforeLast, pages = 0, lastDoc = null;
   _fetching = true;
   if (btn) btn.disabled = true;
-  toast('فائر بیس سے تبدیلیاں لائی جا رہی ہیں...', '', 1800);
+  if (!silent) toast('فائر بیس سے تبدیلیاں لائی جا رہی ہیں...', '', 1800);
   try {
     var fb = await ensureFirebase();
     if (!fb.auth().currentUser) {
+      if (silent) return false;
       clearLocalAuth();
       showLogin();
       toast('پہلے لاگ ان کریں', 'err');
-      return;
+      return false;
     }
     var fs = fb.firestore();
     var col = fs.collection(SYNC_COLLECTION);
@@ -2227,14 +2254,57 @@ async function fetchNow() {
     saveDB();
     renderAll();
     updateSyncUI();
-    toast('لایا گیا — ' + added + ' نئے، ' + changed + ' تبدیل شدہ', 'ok', 4200);
+    if (!silent) toast('لایا گیا — ' + added + ' نئے، ' + changed + ' تبدیل شدہ', 'ok', 4200);
+    else if (added || changed) toast('نئی تبدیلیاں آ گئیں — ' + added + ' نئے، ' + changed + ' تبدیل شدہ', 'ok', 3200);
+    return true;
   } catch (e) {
     console.warn('fetch failed', e);
-    toast('نہیں لا سکے — ' + fbErr(e), 'err', 6500);
+    if (!silent) toast('نہیں لا سکے — ' + fbErr(e), 'err', 6500);
+    return false;
   } finally {
     _fetching = false;
     if (btn) btn.disabled = false;
   }
+}
+/* ---------------- automatic sync scheduler ---------------- */
+function scheduleAutoSync(delay) {
+  if (!db || !getLocalAuth()) return;
+  if (!dirtyRecords().length) {
+    if (_autoSyncTimer) { clearTimeout(_autoSyncTimer); _autoSyncTimer = null; }
+    return;
+  }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  if (_autoSyncTimer) clearTimeout(_autoSyncTimer);
+  _autoSyncTimer = setTimeout(function () {
+    _autoSyncTimer = null;
+    autoSyncCycle();
+  }, typeof delay === 'number' ? delay : AUTO_SYNC_DEBOUNCE_MS);
+}
+function scheduleAutoSyncCycle(delay) {
+  if (!db || !getLocalAuth()) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  if (_autoSyncCycleTimer) clearTimeout(_autoSyncCycleTimer);
+  _autoSyncCycleTimer = setTimeout(function () {
+    _autoSyncCycleTimer = null;
+    autoSyncCycle();
+  }, typeof delay === 'number' ? delay : 800);
+}
+async function autoSyncCycle() {
+  if (_autoSyncBusy || !db || !getLocalAuth()) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  if (_fetching || _syncing) { scheduleAutoSync(2000); return; }
+  _autoSyncBusy = true;
+  var fetchRes = true, syncRes = true;
+  try {
+    fetchRes = await fetchNow({ auto: true });
+    syncRes = await syncNow({ auto: true });
+  } catch (e) {
+    fetchRes = false; syncRes = false;
+    console.warn('auto sync:', e);
+  } finally {
+    _autoSyncBusy = false;
+  }
+  if (fetchRes !== false && syncRes !== false && dirtyRecords().length) scheduleAutoSync(900);
 }
 function recomputeSaudaCounter() {
   var maxNum = 0;
@@ -2362,6 +2432,8 @@ function setAppLocked(lock) {
   });
 }
 function showLogin() {
+  if (_autoSyncTimer) { clearTimeout(_autoSyncTimer); _autoSyncTimer = null; }
+  if (_autoSyncCycleTimer) { clearTimeout(_autoSyncCycleTimer); _autoSyncCycleTimer = null; }
   var el = $('#loginWrap');
   document.documentElement.removeAttribute('data-auth');
   if (el) el.classList.add('open');
@@ -2418,6 +2490,7 @@ async function doLogin() {
     try { localStorage.setItem(AUTH_EMAIL_KEY, email); } catch (e) {}
     hideLogin();
     toast('خوش آمدید', 'ok', 2600);
+    scheduleAutoSyncCycle(600);
   } catch (e) {
     if (errEl) errEl.textContent = loginErr(e);
   } finally {
@@ -3281,6 +3354,7 @@ function renderBorderChips() {
   var all = [];
   BORDER_BASE.concat(used).forEach(function (x) {
     x = String(x || '').trim();
+    if (x === 'ګوادر') x = 'گوادر';
     if (x && all.indexOf(x) < 0) all.push(x);
   });
   $('#borderChips').innerHTML = all.map(function (x) {
@@ -3626,6 +3700,7 @@ var CHALLAN = {
   phones: ['0323-8845041', '0303-3849453', '0325-3705702'],
   disclaimer: 'یہ بلٹی ڈرائیور کو گاڑی میں لوڈ کیے گئے مال کی رسید ہے۔ ترسیل کے وقت مال کی گنتی اور حالت کی جانچ ڈرائیور کی ذمہ داری ہے۔'
 };
+var SOFTWARE_CREDIT = { text: 'Software by Paiwand Softwares', url: 'https://sarafi.paiwandsoftwares.com/' };
 
 var _biltiPdfLibs = null;
 function loadBiltiPdfLibs() {
@@ -3658,6 +3733,8 @@ function challanHTML(b) {
   var goods = b.goods || '—';
   var marka = b.marka || '—';
   var rent = money(Number(b.driverRent) || 0);
+  var customVal = (b.custom != null && b.custom !== '') ? Number(b.custom) : (s && s.custom != null ? Number(s.custom) : 0);
+  var customMoney = money(customVal);
   var noteTxt = b.note ? String(b.note) : '';
   if (noteTxt.length > 130) noteTxt = noteTxt.slice(0, 128) + '…';
   var phones = CHALLAN.phones.map(function (p) {
@@ -3673,7 +3750,6 @@ function challanHTML(b) {
       '</div>' +
       '<div class="bl-phones">' + phones + '</div>' +
     '</div>' +
-    '<div class="bl-blackbar"><div>سرکاری چالان</div><div class="bl-bb-oval">ڈرائیور کی رسید</div></div>' +
     '<div class="bl-body">' +
       '<div class="bl-info">' +
         '<div class="bl-cell"><span><i></i>مالک کا نام</span><b>' + esc(owner) + '</b></div>' +
@@ -3683,6 +3759,7 @@ function challanHTML(b) {
         '<div class="bl-cell veh"><span><i></i>افغانی گاڑی نمبر</span><b class="ltr">' + esc(afghani) + '</b></div>' +
         '<div class="bl-cell"><span><i></i>ڈرائیور کا نام</span><b>' + esc(b.driverName || '—') + '</b></div>' +
         '<div class="bl-cell"><span><i></i>ڈرائیور کا فون</span><b class="ltr">' + esc(b.driverPhone || '—') + '</b></div>' +
+        '<div class="bl-cell custom"><span>کسٹم (گاہک سے وصولی)</span><b>' + esc(customMoney) + '</b></div>' +
         '<div class="bl-cell rent"><span>ڈرائیور کا کرایہ</span><b>' + esc(rent) + '</b></div>' +
       '</div>' +
       '<div class="bl-goods">' +
@@ -3698,6 +3775,7 @@ function challanHTML(b) {
         '<div class="bl-signbox"><div class="ln"></div><span>کمپنی کے دستخط</span></div>' +
       '</div>' +
       '<div class="bl-foot"><span class="bl-oval">نوٹ</span><p>' + esc(CHALLAN.disclaimer) + '</p></div>' +
+      '<div class="bl-credit"><a href="' + esc(SOFTWARE_CREDIT.url) + '" target="_blank" rel="noopener">' + esc(SOFTWARE_CREDIT.text) + '</a></div>' +
     '</div>';
 }
 
@@ -3721,6 +3799,7 @@ function openBiltiForm(saudaId) {
     driverName: '',
     driverPhone: '',
     driverRent: '',
+    custom: s.custom == null ? '' : s.custom,
     ownerName: cust ? cust.name : '',
     goods: s.goods || '',
     quantity: s.quantity || '',
@@ -3732,6 +3811,7 @@ function openBiltiForm(saudaId) {
     deleted: false
   };
   ui.biltiDraft = d;
+  if (d.custom == null) d.custom = s.custom == null ? '' : s.custom;
   $('#btTitle').textContent = ex ? 'بلٹی ' + d.number + ' میں ترمیم' : 'نئی بلٹی';
   $('#btSub').textContent = [(cust ? cust.name : ''), (s.vehicleNo || '')].filter(Boolean).join(' · ') || '—';
   $('#btDelBtn').style.display = ex ? 'grid' : 'none';
@@ -3744,6 +3824,7 @@ function openBiltiForm(saudaId) {
   $('#btDriver').value = d.driverName || '';
   $('#btDriverPhone').value = d.driverPhone || '';
   $('#btRent').value = d.driverRent == null || d.driverRent === '' ? '' : d.driverRent;
+  $('#btCustom').value = d.custom == null ? '' : d.custom;
   $('#btOwner').value = d.ownerName || '';
   $('#btGoods').value = d.goods || '';
   $('#btQty').value = d.quantity == null ? '' : d.quantity;
@@ -3772,6 +3853,7 @@ function saveBilti() {
   var driverName = $('#btDriver').value.trim();
   var driverPhone = $('#btDriverPhone').value.trim();
   var driverRent = Math.round(parseAmount($('#btRent').value));
+  var custom = Math.round(parseAmount($('#btCustom').value));
   var ownerName = $('#btOwner').value.trim();
   var goods = $('#btGoods').value.trim();
   var qty = $('#btQty').value.trim();
@@ -3797,6 +3879,7 @@ function saveBilti() {
   d.driverName = driverName;
   d.driverPhone = driverPhone;
   d.driverRent = driverRent;
+  d.custom = custom;
   d.ownerName = ownerName;
   d.goods = goods;
   d.quantity = qty;
@@ -3916,6 +3999,20 @@ async function downloadBiltiPdf() {
     if (!JsPDF) throw new Error('no-jspdf');
     var pdf = new JsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
     pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 210, 297);
+    try {
+      var paperEl = holder.firstChild;
+      var creditEl = paperEl.querySelector('.bl-credit a');
+      if (creditEl && pdf.link) {
+        var pr = paperEl.getBoundingClientRect(), cr = creditEl.getBoundingClientRect();
+        if (pr.width > 0 && pr.height > 0) {
+          var lx = (cr.left - pr.left) / pr.width * 210;
+          var ly = (cr.top - pr.top) / pr.height * 297;
+          var lw = cr.width / pr.width * 210;
+          var lh = cr.height / pr.height * 297;
+          pdf.link(lx, ly, lw, lh, { url: SOFTWARE_CREDIT.url });
+        }
+      }
+    } catch (e) { console.warn('bilti link failed', e); }
     var blob = pdf.output('blob');
     var fname = 'bilti-' + b.number + '.pdf';
     if (isNativeApp()) {
@@ -4359,13 +4456,13 @@ async function buildLedgerPdf(a, entries) {
     }
   } catch (e) { console.warn('ledger logo:', e); }
 
-  var PW = 595.28, PH = 841.89, M = 36;
+  var PW = 595.28, PH = 841.89, M = 34;
   var CW = PW - M * 2;
   var Y = function (t) { return PH - t; };
   var col = function (c) { return Lib.rgb(c[0] / 255, c[1] / 255, c[2] / 255); };
-  var INDIGO = [15, 118, 110], INDIGO2 = [13, 148, 136];
-  var DARK = [14, 27, 44], MUT = [93, 111, 136], LINE = [205, 216, 230], LIGHT = [246, 249, 252], ALT = [248, 250, 252];
-  var WHITE = [255, 255, 255], GREEN = [5, 150, 105], RED = [225, 29, 72], SOFT = [204, 251, 241], NAVY = [16, 36, 63];
+  var INDIGO = [15, 118, 110];
+  var DARK = [14, 27, 44], MUT = [86, 104, 128], LINE = [196, 210, 226], LIGHT = [246, 249, 252], ALT = [247, 249, 252];
+  var WHITE = [255, 255, 255], GREEN = [5, 150, 105], RED = [225, 29, 72], SOFT = [223, 252, 245], NAVY = [16, 36, 63];
 
   var page = null;
   var newPage = function () {
@@ -4381,7 +4478,7 @@ async function buildLedgerPdf(a, entries) {
     page.drawRectangle(opts);
   };
   var line = function (x1, t1, x2, t2, c, w) {
-    page.drawLine({ start: { x: x1, y: Y(t1) }, end: { x: x2, y: Y(t2) }, thickness: w || 0.6, color: col(c) });
+    page.drawLine({ start: { x: x1, y: Y(t1) }, end: { x: x2, y: Y(t2) }, thickness: w || 0.7, color: col(c) });
   };
   var txt = function (s, x, t, size, c, o) {
     o = o || {};
@@ -4394,36 +4491,36 @@ async function buildLedgerPdf(a, entries) {
 
   newPage();
 
-  /* ---------- professional header with logo ---------- */
-  rect(0, 0, PW, 6, INDIGO);
-  var logoSize = 56;
+  /* ---------- large clean header with logo ---------- */
+  rect(0, 0, PW, 7, INDIGO);
+  var logoSize = 64;
   var logoX = PW - M - logoSize;
-  var logoTop = 22;
+  var logoTop = 20;
   if (logoImg) {
-    fillBox(logoX - 4, logoTop - 4, logoSize + 8, logoSize + 8, WHITE, LINE, 0.7);
+    fillBox(logoX - 4, logoTop - 4, logoSize + 8, logoSize + 8, WHITE, LINE, 0.8);
     page.drawImage(logoImg, { x: logoX, y: Y(logoTop + logoSize), width: logoSize, height: logoSize });
   }
   var brandRight = (logoImg ? logoX : PW - M) - 14;
-  txt(pdfFitText(fonts, companyUr, 19, true, 300), brandRight, 44, 19, NAVY, { align: 'right', bold: true });
-  if (tagLine) txt(pdfFitText(fonts, tagLine, 9, false, 300), brandRight, 60, 9, INDIGO, { align: 'right' });
-  txt(companyEn, brandRight, 74, 8, MUT, { align: 'right' });
+  txt(pdfFitText(fonts, companyUr, 21, true, 300), brandRight, 43, 21, NAVY, { align: 'right', bold: true });
+  if (tagLine) txt(pdfFitText(fonts, tagLine, 10, false, 300), brandRight, 61, 10, INDIGO, { align: 'right' });
+  txt(companyEn, brandRight, 78, 9.5, MUT, { align: 'right' });
 
-  txt('اکاؤنٹ لیجر', M, 42, 13, INDIGO, { align: 'left', bold: true });
-  txt('تاریخ: ' + today, M, 59, 8, MUT, { align: 'left' });
-  line(M, 92, PW - M, 92, LINE, 1);
+  txt('اکاؤنٹ لیجر', M, 43, 15, INDIGO, { align: 'left', bold: true });
+  txt('تاریخ: ' + today, M, 62, 9.5, MUT, { align: 'left' });
+  line(M, 96, PW - M, 96, LINE, 1.1);
 
   /* ---------- customer card ---------- */
-  var y = 108;
-  var cardH = 68;
-  fillBox(M, y, CW, cardH, LIGHT, LINE, 0.8);
-  rect(PW - M - 4, y, 4, cardH, INDIGO);
-  txt('گاہک کا نام', PW - M - 18, y + 18, 7.5, MUT, { align: 'right', bold: true });
-  txt(pdfFitText(fonts, a.name || 'اکاؤنٹ', 15, true, CW - 190), PW - M - 18, y + 40, 15, DARK, { align: 'right', bold: true });
+  var y = 110;
+  var cardH = 86;
+  fillBox(M, y, CW, cardH, LIGHT, LINE, 0.9);
+  rect(PW - M - 5, y, 5, cardH, INDIGO);
+  txt('گاہک کا نام', PW - M - 18, y + 21, 9.5, MUT, { align: 'right', bold: true });
+  txt(pdfFitText(fonts, a.name || 'اکاؤنٹ', 20, true, CW - 195), PW - M - 18, y + 50, 20, DARK, { align: 'right', bold: true });
   var subLine = typeLabel(a.type) + (a.phone ? ' · ' + a.phone : '');
-  txt(pdfFitText(fonts, subLine, 8.5, false, CW - 190), PW - M - 18, y + 56, 8.5, MUT, { align: 'right' });
-  txt('اکاؤنٹ کی قسم', M + 16, y + 18, 7.5, MUT, { align: 'left' });
-  txt(typeLabel(a.type), M + 16, y + 33, 9.5, DARK, { align: 'left', bold: true });
-  txt('کل اندراجات: ' + entries.length, M + 16, y + 54, 8, MUT, { align: 'left' });
+  txt(pdfFitText(fonts, subLine, 11, false, CW - 195), PW - M - 18, y + 72, 11, MUT, { align: 'right' });
+  txt('اکاؤنٹ کی قسم', M + 18, y + 22, 9.5, MUT, { align: 'left' });
+  txt(typeLabel(a.type), M + 18, y + 42, 12, DARK, { align: 'left', bold: true });
+  txt('کل اندراجات: ' + entries.length, M + 18, y + 67, 10.5, MUT, { align: 'left' });
 
   var totalCr = 0, totalDr = 0;
   entries.forEach(function (e) {
@@ -4436,27 +4533,27 @@ async function buildLedgerPdf(a, entries) {
   var sy = y + cardH + 16;
   var gap = 10;
   var bw = (CW - gap * 2) / 3;
-  var bh = 56;
+  var bh = 72;
   var boxes = [
     { label: 'کل جمع', val: money(totalCr), color: GREEN, x: PW - M - bw },
     { label: 'کل نام', val: money(totalDr), color: RED, x: PW - M - bw * 2 - gap },
     { label: 'بقایا', val: money(balance), color: balance >= 0 ? GREEN : RED, x: PW - M - bw * 3 - gap * 2 }
   ];
   boxes.forEach(function (bx) {
-    fillBox(bx.x, sy, bw, bh, LIGHT, LINE, 0.7);
-    rect(bx.x + bw - 3, sy, 3, bh, bx.color);
-    txt(bx.label, bx.x + bw / 2, sy + 19, 8, MUT, { align: 'center', bold: true });
-    txt(bx.val, bx.x + bw / 2, sy + 42, 12.5, bx.color, { align: 'center', bold: true });
+    fillBox(bx.x, sy, bw, bh, LIGHT, LINE, 0.8);
+    rect(bx.x + bw - 4, sy, 4, bh, bx.color);
+    txt(bx.label, bx.x + bw / 2, sy + 24, 10.5, MUT, { align: 'center', bold: true });
+    txt(bx.val, bx.x + bw / 2, sy + 54, 16.5, bx.color, { align: 'center', bold: true });
   });
 
-  /* ---------- table columns ---------- */
+  /* ---------- big clear table ---------- */
   var cols = [
-    { k: 'stamp', t: 'تاریخ', w: 80, a: 'right' },
-    { k: 'note', t: 'تفصیل', w: 178, a: 'right' },
+    { k: 'stamp', t: 'تاریخ', w: 90, a: 'right' },
+    { k: 'note', t: 'تفصیل', w: 148, a: 'right' },
     { k: 'num', t: 'گاڑی', w: 58, a: 'center' },
-    { k: 'cr', t: 'جمع', w: 68, a: 'right' },
-    { k: 'db', t: 'نام', w: 68, a: 'right' },
-    { k: 'bal', t: 'بقایا', w: 84, a: 'right' }
+    { k: 'cr', t: 'جمع', w: 72, a: 'right' },
+    { k: 'db', t: 'نام', w: 72, a: 'right' },
+    { k: 'bal', t: 'بقایا', w: 86, a: 'right' }
   ];
   var totalW = cols.reduce(function (s, c) { return s + c.w; }, 0);
   var scale = CW / totalW;
@@ -4472,78 +4569,78 @@ async function buildLedgerPdf(a, entries) {
   var drawVLines = function (top, h, c, w) {
     vLines.forEach(function (x) { line(x, top, x, top + h, c, w); });
   };
-  var rowH = 25, headH = 25;
+  var rowH = 36, headH = 34;
   var drawHead = function (top) {
     rect(M, top, CW, headH, NAVY);
-    drawVLines(top, headH, [48, 65, 88], 0.5);
+    drawVLines(top, headH, [48, 65, 88], 0.6);
     cols.forEach(function (c) {
       var x = c.a === 'right' ? c.right - 7 : c.a === 'center' ? c.right - c.width / 2 : c.right - c.width + 7;
-      txt(c.t, x, top + 16.5, 8, WHITE, { align: c.a, bold: true });
+      txt(c.t, x, top + 22, 10.5, WHITE, { align: c.a, bold: true });
     });
   };
   var pageBreak = function () {
     newPage();
-    rect(0, 0, PW, 4, INDIGO);
-    var smallLogo = 28;
+    rect(0, 0, PW, 5, INDIGO);
+    var smallLogo = 34;
     if (logoImg) {
-      page.drawImage(logoImg, { x: PW - M - smallLogo, y: Y(18 + smallLogo), width: smallLogo, height: smallLogo });
+      page.drawImage(logoImg, { x: PW - M - smallLogo, y: Y(16 + smallLogo), width: smallLogo, height: smallLogo });
     }
-    var br = (logoImg ? PW - M - smallLogo : PW - M) - 8;
-    txt(pdfFitText(fonts, companyUr, 11, true, 250), br, 32, 11, NAVY, { align: 'right', bold: true });
-    txt(companyEn, br, 45, 7.2, MUT, { align: 'right' });
-    txt('اکاؤنٹ لیجر — جاری', M, 31, 9, INDIGO, { align: 'left', bold: true });
-    txt(pdfFitText(fonts, 'گاہک: ' + (a.name || 'اکاؤنٹ'), 8, false, CW - 150), M, 45, 8, MUT, { align: 'left' });
-    line(M, 58, PW - M, 58, LINE, 0.8);
-    drawHead(68);
-    y = 68 + headH;
+    var br = (logoImg ? PW - M - smallLogo : PW - M) - 10;
+    txt(pdfFitText(fonts, companyUr, 14, true, 250), br, 35, 14, NAVY, { align: 'right', bold: true });
+    txt(companyEn, br, 50, 9.5, MUT, { align: 'right' });
+    txt('اکاؤنٹ لیجر — جاری', M, 33, 12, INDIGO, { align: 'left', bold: true });
+    txt(pdfFitText(fonts, 'گاہک: ' + (a.name || 'اکاؤنٹ'), 10.5, false, CW - 150), M, 50, 10.5, MUT, { align: 'left' });
+    line(M, 66, PW - M, 66, LINE, 0.9);
+    drawHead(76);
+    y = 76 + headH;
   };
 
-  y = sy + bh + 20;
+  y = sy + bh + 24;
   drawHead(y);
   y += headH;
 
   var run = 0;
   var sorted = entries.slice().sort(entryCmp);
   sorted.forEach(function (e, idx) {
-    if (y + rowH > PH - 62) pageBreak();
+    if (y + rowH > PH - 60) pageBreak();
     run += e.type === 'credit' ? (Number(e.amount) || 0) : -(Number(e.amount) || 0);
     if (idx % 2 === 1) rect(M, y, CW, rowH, ALT);
     var b = e.saudaId ? getSauda(e.saudaId) : null;
-    txt(fmtDate(e.date), cols[0].right - 7, y + 16, 7.5, DARK, { align: 'right' });
-    txt(pdfFitText(fonts, pdfNote(e), 8, false, cols[1].width - 14), cols[1].right - 7, y + 16, 8, DARK, { align: 'right' });
-    txt(b && b.vehicleNo ? b.vehicleNo : '—', cols[2].right - cols[2].width / 2, y + 16, 7.5, INDIGO, { align: 'center' });
-    txt(e.type === 'credit' ? moneyAbs(e.amount) : '', cols[3].right - 7, y + 16, 7.8, GREEN, { align: 'right', bold: true });
-    txt(e.type === 'debit' ? moneyAbs(e.amount) : '', cols[4].right - 7, y + 16, 7.8, RED, { align: 'right', bold: true });
-    txt(money(run), cols[5].right - 7, y + 16, 7.8, run > 0 ? GREEN : run < 0 ? RED : DARK, { align: 'right', bold: true });
-    line(M, y + rowH, PW - M, y + rowH, LINE, 0.5);
-    drawVLines(y, rowH, LINE, 0.5);
+    txt(pdfFitText(fonts, fmtDate(e.date), 10.2, false, cols[0].width - 12), cols[0].right - 6, y + 22, 10.2, DARK, { align: 'right' });
+    txt(pdfFitText(fonts, pdfNote(e), 11, false, cols[1].width - 12), cols[1].right - 6, y + 22, 11, DARK, { align: 'right' });
+    txt(b && b.vehicleNo ? b.vehicleNo : '—', cols[2].right - cols[2].width / 2, y + 22, 10.5, INDIGO, { align: 'center', bold: true });
+    txt(e.type === 'credit' ? moneyAbs(e.amount) : '', cols[3].right - 6, y + 22, 10.5, GREEN, { align: 'right', bold: true });
+    txt(e.type === 'debit' ? moneyAbs(e.amount) : '', cols[4].right - 6, y + 22, 10.5, RED, { align: 'right', bold: true });
+    txt(money(run), cols[5].right - 6, y + 22, 10.5, run > 0 ? GREEN : run < 0 ? RED : DARK, { align: 'right', bold: true });
+    line(M, y + rowH, PW - M, y + rowH, LINE, 0.6);
+    drawVLines(y, rowH, LINE, 0.6);
     y += rowH;
   });
 
   /* ---------- totals row ---------- */
-  if (y + 38 > PH - 62) pageBreak();
-  var totH = 32;
+  if (y + 50 > PH - 60) pageBreak();
+  var totH = 44;
   rect(M, y, CW, totH, SOFT);
-  drawVLines(y, totH, LINE, 0.5);
-  line(M, y, PW - M, y, INDIGO, 1.2);
-  line(M, y + totH, PW - M, y + totH, LINE, 0.8);
-  line(M, y, M, y + totH, LINE, 0.5);
-  line(PW - M, y, PW - M, y + totH, LINE, 0.5);
-  txt('کل', cols[1].right - 7, y + 20, 9.5, DARK, { align: 'right', bold: true });
-  txt(moneyAbs(totalCr), cols[3].right - 7, y + 20, 9, GREEN, { align: 'right', bold: true });
-  txt(moneyAbs(totalDr), cols[4].right - 7, y + 20, 9, RED, { align: 'right', bold: true });
-  txt(money(balance), cols[5].right - 7, y + 20, 9, balance >= 0 ? GREEN : RED, { align: 'right', bold: true });
+  drawVLines(y, totH, LINE, 0.6);
+  line(M, y, PW - M, y, INDIGO, 1.4);
+  line(M, y + totH, PW - M, y + totH, LINE, 0.9);
+  line(M, y, M, y + totH, LINE, 0.6);
+  line(PW - M, y, PW - M, y + totH, LINE, 0.6);
+  txt('کل', cols[1].right - 6, y + 27, 12, DARK, { align: 'right', bold: true });
+  txt(moneyAbs(totalCr), cols[3].right - 6, y + 27, 11.5, GREEN, { align: 'right', bold: true });
+  txt(moneyAbs(totalDr), cols[4].right - 6, y + 27, 11.5, RED, { align: 'right', bold: true });
+  txt(money(balance), cols[5].right - 6, y + 27, 11.5, balance >= 0 ? GREEN : RED, { align: 'right', bold: true });
 
-  /* ---------- footers (no time) ---------- */
+  /* ---------- footers ---------- */
   var pages = doc.getPages();
   pages.forEach(function (pg, i) {
     page = pg;
     page.setFont(arabic);
     fonts.arabicKey = page.getFont()[1];
-    line(M, PH - 38, PW - M, PH - 38, LINE, 0.7);
-    txt(companyUr + ' · ' + companyEn, M, PH - 24, 7.5, MUT, { align: 'left' });
-    txt('اکاؤنٹ لیجر · ' + today, PW / 2, PH - 24, 7.2, MUT, { align: 'center' });
-    txt('صفحہ ' + (i + 1) + ' از ' + pages.length, PW - M, PH - 24, 7.5, MUT, { align: 'right' });
+    line(M, PH - 42, PW - M, PH - 42, LINE, 0.8);
+    txt(companyUr + ' · ' + companyEn, M, PH - 26, 9, MUT, { align: 'left' });
+    txt('Software by Paiwand Softwares', PW / 2, PH - 26, 8.5, MUT, { align: 'center' });
+    txt('صفحہ ' + (i + 1) + ' از ' + pages.length, PW - M, PH - 26, 9.5, MUT, { align: 'right' });
   });
 
   return await doc.save();
@@ -4598,8 +4695,8 @@ async function downloadLedgerPdf() {
   toast('PDF تیار ہو رہی ہے...', '', 2200);
   try {
     var bytes = await buildLedgerPdf(a, entries);
-    var safe = String(a.name || 'account').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 42);
-    await shareOrDownload(bytes, 'NS-Traders-' + safe + '-ledger-' + todayISO() + '.pdf');
+    var safe = String(a.name || 'Customer').replace(/[\\/:*?"<>|]+/g, '-').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 60) || 'Customer';
+    await shareOrDownload(bytes, safe + '-Ledger-' + todayISO() + '.pdf');
   } catch (e) {
     console.warn('PDF failed', e);
     toast('PDF بنانے میں مسئلہ — پرنٹ کھول رہے ہیں', 'err');
@@ -4639,32 +4736,34 @@ function openPrintLedger(a, entries) {
   var companyUr = db.settings.companyUr || 'این ایس ٹریڈرز';
   var companyEn = db.settings.companyEn || 'NS Traders';
   var html = '<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>NS Traders — لیجر</title>' +
-    '<style>@page{size:A4;margin:14mm}*{box-sizing:border-box}' +
-    'body{font-family:"NSNaskh","Noto Naskh Arabic","Jameel Noori Nastaleeq",serif;color:#0e1b2c;font-size:12px;line-height:1.75;margin:0}' +
-    '.top{height:6px;background:#0f766e;border-radius:4px;margin-bottom:14px}' +
-    'header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #cdd8e6}' +
-    '.logo{width:60px;height:60px;border-radius:14px;border:1px solid #e2e9f2;padding:2px;background:#fff;object-fit:contain;flex:none}' +
-    '.brand{flex:1;min-width:0}.brand h1{font-size:22px;margin:0;color:#10243f;line-height:1.4}' +
-    '.brand .tag{font-size:10px;color:#0f766e;font-weight:700}' +
-    '.brand .en{font-size:9px;color:#5d6f88;font-family:Arial,sans-serif;direction:ltr}' +
-    '.hmeta{text-align:left;font-size:10px;color:#5d6f88;flex:none}.hmeta b{display:block;color:#0f766e;font-size:13px}' +
-    '.customer{display:flex;justify-content:space-between;align-items:center;border:1px solid #cdd8e6;border-right:4px solid #0f766e;border-radius:10px;padding:9px 14px;margin:12px 0;background:#f6f9fc}' +
-    '.customer .label{font-size:9px;color:#5d6f88}.customer .name{font-size:18px;font-weight:700;color:#10243f;line-height:1.5}' +
-    '.customer .sub{font-size:10px;color:#5d6f88}.customer .side{text-align:left;font-size:10px;color:#5d6f88}.customer .side b{display:block;font-size:12px;color:#10243f}' +
-    '.sums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px}' +
-    '.sum{border:1px solid #cdd8e6;border-radius:9px;padding:8px 12px;background:#f6f9fc;position:relative;overflow:hidden}' +
-    '.sum:after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:currentColor}' +
-    '.sum span{font-size:9px;color:#5d6f88;display:block}.sum b{display:block;font-family:Arial,sans-serif;font-size:14px;margin-top:2px;direction:ltr;text-align:right}' +
+    '<style>@page{size:A4;margin:12mm}*{box-sizing:border-box}' +
+    'body{font-family:"NSNaskh","Noto Naskh Arabic","Jameel Noori Nastaleeq",serif;color:#0e1b2c;font-size:14px;line-height:1.8;margin:0}' +
+    '.top{height:7px;background:#0f766e;border-radius:4px;margin-bottom:16px}' +
+    'header{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1.5px solid #cdd8e6}' +
+    '.logo{width:70px;height:70px;border-radius:16px;border:1px solid #e2e9f2;padding:2px;background:#fff;object-fit:contain;flex:none}' +
+    '.brand{flex:1;min-width:0}.brand h1{font-size:28px;margin:0;color:#10243f;line-height:1.4}' +
+    '.brand .tag{font-size:12.5px;color:#0f766e;font-weight:700}' +
+    '.brand .en{font-size:11px;color:#5d6f88;font-family:Arial,sans-serif;direction:ltr}' +
+    '.hmeta{text-align:left;font-size:12px;color:#5d6f88;flex:none}.hmeta b{display:block;color:#0f766e;font-size:16px}' +
+    '.customer{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #cdd8e6;border-right:5px solid #0f766e;border-radius:11px;padding:12px 16px;margin:14px 0;background:#f6f9fc}' +
+    '.customer .label{font-size:11px;color:#5d6f88}.customer .name{font-size:24px;font-weight:700;color:#10243f;line-height:1.55}' +
+    '.customer .sub{font-size:12.5px;color:#5d6f88}.customer .side{text-align:left;font-size:12px;color:#5d6f88}.customer .side b{display:block;font-size:14px;color:#10243f}' +
+    '.sums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}' +
+    '.sum{border:1.5px solid #cdd8e6;border-radius:10px;padding:11px 14px;background:#f6f9fc;position:relative;overflow:hidden}' +
+    '.sum:after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:currentColor}' +
+    '.sum span{font-size:11.5px;color:#5d6f88;display:block}.sum b{display:block;font-family:Arial,sans-serif;font-size:19px;margin-top:3px;direction:ltr;text-align:right}' +
     '.ok{color:#059669}.bad{color:#e11d48}.dark{color:#0e1b2c}' +
-    'table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}' +
-    'th{background:#10243f;color:#fff;padding:8px 6px;font-weight:700;border:1px solid #2c4058}' +
-    'td{border:1px solid #cdd8e6;padding:7px 6px;vertical-align:middle;word-wrap:break-word}' +
+    'table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}' +
+    'th{background:#10243f;color:#fff;padding:10px 7px;font-size:12.5px;font-weight:700;border:1px solid #2c4058}' +
+    'td{border:1px solid #b9c8da;padding:10px 7px;vertical-align:middle;word-wrap:break-word}' +
     'tr:nth-child(even) td{background:#f8fafc}' +
     'td.date{white-space:nowrap}td.veh{text-align:center;color:#0f766e;font-family:Arial,sans-serif;font-weight:700}' +
     'td.cr{color:#059669;font-family:Arial,sans-serif;font-weight:700;text-align:right;direction:ltr}' +
     'td.db{color:#e11d48;font-family:Arial,sans-serif;font-weight:700;text-align:right;direction:ltr}' +
     'td.bal{font-family:Arial,sans-serif;font-weight:700;text-align:right;direction:ltr}' +
-    'tfoot td{background:#e6faf6;border-top:2px solid #0f766e;font-weight:700;font-size:11px}' +
+    'tfoot td{background:#e6faf6;border-top:2.5px solid #0f766e;font-weight:700;font-size:13.5px;padding:11px 7px}' +
+    '.credit{text-align:center;font-size:11.5px;color:#5d6f88;margin:14px 0 0;font-family:Arial,sans-serif}' +
+    '.credit a{color:#0f766e;font-weight:700;text-decoration:underline}' +
     '.btn{display:block;margin:16px auto;padding:10px 26px;background:#0f766e;color:#fff;border:0;border-radius:8px;font-size:14px;font-family:inherit}' +
     '@media print{.btn{display:none}header,.customer,.sum,th,tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}' +
     '</style></head><body><div class="top"></div>' +
@@ -4674,9 +4773,10 @@ function openPrintLedger(a, entries) {
     '<div class="customer"><div><div class="label">گاہک کا نام</div><div class="name">' + esc(a.name || 'اکاؤنٹ') + '</div><div class="sub">' + esc(typeLabel(a.type)) + (a.phone ? ' · ' + esc(a.phone) : '') + '</div></div>' +
     '<div class="side"><span>اکاؤنٹ کی قسم</span><b>' + esc(typeLabel(a.type)) + '</b><span>کل اندراجات: ' + entries.length + '</span></div></div>' +
     '<div class="sums"><div class="sum ok"><span>کل جمع</span><b>' + esc(money(totalCr)) + '</b></div><div class="sum bad"><span>کل نام</span><b>' + esc(money(totalDr)) + '</b></div><div class="sum dark"><span>بقایا</span><b>' + esc(money(balance)) + '</b></div></div>' +
-    '<table><colgroup><col style="width:17%"><col style="width:33%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"></colgroup>' +
+    '<table><colgroup><col style="width:18%"><col style="width:30%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:15%"></colgroup>' +
     '<thead><tr><th>تاریخ</th><th>تفصیل</th><th>گاڑی</th><th>جمع</th><th>نام</th><th>بقایا</th></tr></thead><tbody>' + rows + '</tbody>' +
     '<tfoot><tr><td></td><td>کل</td><td></td><td class="cr">' + esc(moneyAbs(totalCr)) + '</td><td class="db">' + esc(moneyAbs(totalDr)) + '</td><td class="bal">' + esc(money(balance)) + '</td></tr></tfoot></table>' +
+    '<div class="credit"><a href="' + esc(SOFTWARE_CREDIT.url) + '" target="_blank" rel="noopener">' + esc(SOFTWARE_CREDIT.text) + '</a></div>' +
     '<button class="btn" onclick="window.print()">پرنٹ / PDF محفوظ کریں</button></body></html>';
   w.document.open();
   w.document.write(html);
@@ -4706,6 +4806,17 @@ function init() {
 
   if (getLocalAuth()) hideLogin();
   else showLogin();
+  var mc = $('#menuCreditLink');
+  if (mc) mc.href = SOFTWARE_CREDIT.url;
+  if (getLocalAuth()) scheduleAutoSyncCycle(2200);
+  window.addEventListener('online', function () { scheduleAutoSyncCycle(400); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') scheduleAutoSyncCycle(1000);
+  });
+  window.addEventListener('focus', function () { scheduleAutoSyncCycle(1400); });
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden') scheduleAutoSyncCycle(0);
+  }, AUTO_SYNC_INTERVAL_MS);
 
   ['loginEmail', 'loginPass'].forEach(function (id) {
     var el = document.getElementById(id);
